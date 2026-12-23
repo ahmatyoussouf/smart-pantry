@@ -1,0 +1,53 @@
+name,category,defaultUnit,typicalQty,shelfLifeDays,synonyms
+tomato,Vegetable,pcs,1,7,tomatoes|tomatoe|tomatos|cherry tomatoes|cherry tomato
+onion,Vegetable,pcs,1,30,onions|red onion|white onion|shallot|shallots
+garlic,Vegetable,clove,3,60,garlic cloves|garlic clove|cloves of garlic
+potato,Vegetable,pcs,1,30,potatoes|potatos
+carrot,Vegetable,pcs,1,21,carrots
+spinach,Vegetable,g,200,5,baby spinach
+bell pepper,Vegetable,pcs,1,10,bell peppers|capsicum|sweet pepper|peppers
+cucumber,Vegetable,pcs,1,7,cucumbers
+broccoli,Vegetable,g,300,6,broccolis
+lettuce,Vegetable,pcs,1,7,romaine|iceberg lettuce|lettuces
+mushroom,Vegetable,g,200,6,mushrooms
+zucchini,Vegetable,pcs,1,7,courgette|courgettes|zucchinis
+peas,Vegetable,g,200,180,green peas|frozen peas|pea
+banana,Fruit,pcs,1,5,bananas
+apple,Fruit,pcs,1,30,apples
+lemon,Fruit,pcs,1,21,lemons|lime|limes
+strawberry,Fruit,g,250,5,strawberries
+blueberry,Fruit,g,125,7,blueberries
+avocado,Fruit,pcs,1,5,avocados
+orange,Fruit,pcs,1,21,oranges
+rice,Grain,g,500,365,basmati|basmati rice|white rice|jasmine rice|brown rice
+pasta,Grain,g,500,365,spaghetti|penne|macaroni|fusilli
+noodles,Grain,g,250,365,noodle|ramen|egg noodles|rice noodles
+bread,Grain,slice,4,5,toast|loaf|bread slices|slices of bread|pita
+flour,Grain,g,500,180,all-purpose flour|wheat flour|plain flour
+oats,Grain,g,500,180,oat|rolled oats|oatmeal
+tortilla,Grain,pcs,4,10,tortillas|wrap|wraps
+couscous,Grain,g,500,365,
+milk,Dairy,ml,1000,7,whole milk|skim milk|fresh milk
+cheese,Dairy,g,200,21,cheddar|mozzarella|parmesan|feta|halloumi
+butter,Dairy,g,100,30,
+yogurt,Dairy,g,500,14,yoghurt|greek yogurt|laban|curd
+cream,Dairy,ml,200,7,heavy cream|cooking cream|whipping cream
+egg,Protein,pcs,6,21,eggs
+chicken,Protein,g,500,2,chicken breast|chicken breasts|chicken thighs|chicken thigh
+beef,Protein,g,500,3,minced beef|ground beef|beef mince|steak|mince
+tuna,Protein,can,1,365,canned tuna|tuna can
+salmon,Protein,g,300,2,salmon fillet|salmon fillets
+shrimp,Protein,g,300,2,prawns|prawn|shrimps
+lentils,Protein,g,500,365,lentil|red lentils|green lentils
+chickpeas,Protein,g,400,365,chickpea|garbanzo|garbanzo beans|canned chickpeas
+tofu,Protein,g,400,7,bean curd
+peanut butter,Protein,g,250,180,
+oil,Staple,ml,500,365,olive oil|vegetable oil|cooking oil|sunflower oil
+salt,Staple,g,500,1000,sea salt
+black pepper,Staple,g,50,730,pepper|ground pepper
+sugar,Staple,g,500,730,brown sugar|white sugar
+honey,Staple,g,250,730,
+soy sauce,Staple,ml,250,365,soya sauce
+tomato sauce,Staple,ml,500,180,tomato paste|passata|pasta sauce
+cumin,Staple,g,50,365,ground cumin
+curry powder,Staple,g,50,365,curry|garam masala

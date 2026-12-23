@@ -1,0 +1,160 @@
+classDiagram
+direction TB
+class Ingredient {
+  <<abstract>>
+  -String name
+  -double quantity
+  -String unit
+  -Condition condition
+  -LocalDate useByDate
+  +getCategory()* String
+  +getStorageAdvice()* String
+  +displayDetails() String
+  +daysUntilExpiry() long
+  +isExpiringSoon(int days) boolean
+  +addQuantity(double)
+  +addQuantity(double, String unit)
+}
+class Vegetable {
+  -boolean leafy
+  +getStorageAdvice()
+  +displayDetails()
+}
+class Fruit {
+  -boolean ripensAfterPicking
+  +getStorageAdvice()
+  +displayDetails()
+}
+class Grain {
+  -boolean wholeGrain
+  +getStorageAdvice()
+  +displayDetails()
+}
+class Dairy {
+  -boolean opened
+  +getStorageAdvice()
+  +displayDetails()
+}
+class Protein {
+  -boolean plantBased
+  +getStorageAdvice()
+  +displayDetails()
+}
+class Staple {
+  -boolean refrigerateAfterOpening
+  +getStorageAdvice()
+  +displayDetails()
+}
+Ingredient <|-- Vegetable
+Ingredient <|-- Fruit
+Ingredient <|-- Grain
+Ingredient <|-- Dairy
+Ingredient <|-- Protein
+Ingredient <|-- Staple
+
+class Recipe {
+  -String name
+  -int servings
+  -int prepMinutes
+  -SkillLevel difficulty
+  -List~String~ tags
+  -List~String~ equipment
+  -List~RecipeIngredient~ ingredients
+  -List~String~ steps
+  +hasTag(String) boolean
+  +containsIngredient(String) boolean
+}
+class RecipeIngredient {
+  -String name
+  -double quantity
+  -String unit
+  -boolean optional
+  +scaled(double) RecipeIngredient
+}
+Recipe "1" *-- "many" RecipeIngredient
+
+class UserPreferences {
+  -List~String~ dietaryRestrictions
+  -List~String~ allergies
+  -List~String~ equipment
+  -SkillLevel skillLevel
+  -int maxPrepMinutes
+  -int servings
+}
+class CookingTutorial {
+  -List~String~ steps
+  -int currentStep
+  +nextStep() boolean
+  +previousStep() boolean
+}
+class ShoppingListItem {
+  -String name
+  -double quantity
+  -boolean purchased
+  +canCombineWith(item) boolean
+  +combineWith(item)
+}
+class SubstitutionSuggestion {
+  -String substitute
+  -String advantages
+  -String limitations
+  -List~String~ allergens
+  +conflictsWith(prefs) boolean
+}
+class MealRecommendation {
+  -double score
+  -int matchPercent
+  -List~String~ reasons
+  +compareTo() int
+}
+
+class MealRecommendationEngine {
+  +recommend(pantry, recipes, prefs) List
+  +recommend(pantry, recipes, prefs, int topN) List
+  +recommend(pantry, recipes, prefs, String query) List
+  +generateCookingTutorial(Recipe)
+  +generateCookingTutorial(Recipe, int servings)
+  +generateCookingTutorial(Recipe, SkillLevel)
+  +generateCookingTutorial(Recipe, UserPreferences)
+  +generateCookingTutorial(Recipe, int, SkillLevel)
+}
+class PantryManager {
+  -ArrayList~Ingredient~ items
+  +addIngredient(Ingredient)
+  +addIngredient(String, double, String, String)
+  +addIngredient(RecognitionResult, int)
+  +removeIngredient(int)
+  +getExpiringSoon(int)
+}
+class ShoppingListManager {
+  -ArrayList~ShoppingListItem~ items
+  +addItem(ShoppingListItem)
+  +addItem(String)
+  +addItem(String, double, String)
+  +addMissingIngredients(...)
+}
+class IngredientRecognizer {
+  +recognize(String text) List
+}
+class SubstitutionService {
+  +findSubstitutes(String)
+  +findSubstitutes(String, Recipe)
+  +findSubstitutes(String, Recipe, UserPreferences)
+}
+class DataRepository {
+  +loadPantry() / savePantry()
+  +loadRecipes()
+  +loadShoppingList() / saveShoppingList()
+  +loadPreferences() / savePreferences()
+}
+
+PantryManager o-- "many" Ingredient
+ShoppingListManager o-- "many" ShoppingListItem
+MealRecommendationEngine ..> MealRecommendation : creates
+MealRecommendationEngine ..> CookingTutorial : creates
+MealRecommendationEngine ..> UserPreferences : uses
+CookingTutorial --> Recipe
+MealRecommendation --> Recipe
+SubstitutionService o-- SubstitutionSuggestion
+DataRepository ..> Ingredient : CSV
+DataRepository ..> Recipe : CSV

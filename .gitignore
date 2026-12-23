@@ -1,0 +1,11 @@
+build/
+dist/
+out/
+nbproject/private/
+*.class
+.DS_Store
+Thumbs.db
+data/pantry.csv
+data/shopping_list.csv
+data/preferences.csv
+data/test_results.csv

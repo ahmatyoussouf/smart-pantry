@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NetBeans Java Application (Ant) project. Build and run with F11 / F6 in NetBeans. -->
+<project name="SmartPantry" default="default" basedir=".">
+    <description>Builds, tests, and runs the project SmartPantry.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>
